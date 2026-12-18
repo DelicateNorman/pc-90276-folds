@@ -1,0 +1,4 @@
+arbitrary real symmetric Hessian: both spinor equations vanish
+wrong sign, factor and phases rejected: 4
+cutoff residual squared = 2 f |grad cutoff|^2
+cubic cutoff value and slope checks passed

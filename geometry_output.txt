@@ -1,0 +1,10 @@
+R=2^80, b=0.1874999484; both orientations match, two trace errors detected
+  154 curved samples: min grad=8.271806e-25 max |M|=0.5
+R=2^128, b=0.1875; both orientations match, two trace errors detected
+  154 curved samples: min grad=2.938736e-39 max |M|=0.5
+R=2^192, b=0.1875; both orientations match, two trace errors detected
+  154 curved samples: min grad=1.593092e-58 max |M|=0.5
+depth 1 area fraction lower estimate 0.999085280100 upper rescaling 1.000915557379
+depth 2 area fraction lower estimate 0.999085280100 upper rescaling 1.000915557379
+depth 3 area fraction lower estimate 0.999085280100 upper rescaling 1.000915557379
+depth 4 area fraction lower estimate 0.999085280100 upper rescaling 1.000915557379

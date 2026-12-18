@@ -1,0 +1,50 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scale=.95]{sourcesanspro}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{183751}
+\definecolor{wave}{HTML}{006963}
+\definecolor{highlight}{HTML}{AB4A1D}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily\small,text=ink,
+box/.style={draw=ink!55,fill=wave!6,rounded corners=1pt},
+track/.style={wave,line width=1.4pt,line cap=round},
+go/.style={track,-{Stealth[length=2.4mm]}}]
+\node[anchor=west,font=\sffamily\bfseries] at (0,5.8) {A\quad One step};
+\node[anchor=west,font=\sffamily\bfseries] at (9.3,5.8) {B\quad Inside a child};
+\draw[ink,line width=.8pt] (0,0) rectangle (8.7,5.35);
+\fill[ink!4] (.015,.01) rectangle (8.67,.68);
+\fill[ink!4] (.015,4.67) rectangle (8.67,5.34);
+\foreach \x/\j in {1.25/1,3.3/2,5.35/3,7.4/4}{
+\draw[box] (\x-.7,.88) rectangle (\x+.7,4.47);
+\node[anchor=south east,font=\small] at (\x+.69,.95) {$Q_{\j}$};
+}
+\draw[highlight,densely dashed] (2.275,0.73) -- (2.275,4.61);
+\draw[track] (0.03,2.675) .. controls (.32,2.675) and (.23,.35) .. (.78,.35) .. controls (1.25,.35) and (1.25,.55) .. (1.25,.88) -- (1.25,4.47)
+.. controls (1.25,5.15) and (3.3,5.15) .. (3.3,4.47) -- (3.3,.88)
+.. controls (3.3,.20) and (5.35,.20) .. (5.35,.88) -- (5.35,4.47)
+.. controls (5.35,5.15) and (7.4,5.15) .. (7.4,4.47) -- (7.4,.88)
+.. controls (7.4,.55) and (7.4,.35) .. (7.87,.35) .. controls (8.47,.35) and (8.38,2.675) .. (8.67,2.675);
+\foreach \x/\dir in {1.25/1,3.3/-1,5.35/1,7.4/-1}{
+\draw[go] (\x,2.675) -- (\x,2.675+\dir*.32);
+}
+\node[fill=white,text=highlight,inner sep=1pt,rotate=90] at (2.275,2.675) {join};
+\draw[box] (9.35,0) rectangle (15.65,5.35);
+\foreach \y in {.82,2.06,3.3,4.54}{
+\draw[draw=wave!55,fill=white] (10.35,\y-.44) rectangle (14.65,\y+.44);
+}
+\draw[track] (12.5,0) .. controls (12.5,.26) and (9.75,-.1) .. (9.75,.52)
+.. controls (9.75,.82) and (10.15,.82) .. (10.35,.82) -- (14.65,.82)
+.. controls (15.47,.82) and (15.47,2.06) .. (14.65,2.06) -- (10.35,2.06)
+.. controls (9.53,2.06) and (9.53,3.3) .. (10.35,3.3) -- (14.65,3.3)
+.. controls (15.47,3.3) and (15.47,4.54) .. (14.65,4.54) -- (10.35,4.54)
+.. controls (10.15,4.54) and (9.75,4.54) .. (9.75,4.84)
+.. controls (9.75,5.45) and (12.5,5.09) .. (12.5,5.35);
+\foreach \y/\dir in {.82/1,2.06/-1,3.3/1,4.54/-1}{
+\draw[go] (12.5,\y) -- (12.5+\dir*.33,\y);
+}
+\draw[go] (0,-.5) -- (.75,-.5);
+\node[anchor=west] at (.83,-.5) {Traversal along $d=0$};
+\node[anchor=east] at (15.65,-.5) {Schematic; not to scale};
+\end{tikzpicture}
+\end{document}
